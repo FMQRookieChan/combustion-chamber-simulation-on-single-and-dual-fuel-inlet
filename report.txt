@@ -1,0 +1,179 @@
+=====================================================================
+ CFM56-5B combustor comparison: single (SAC) vs dual (DAC) fuel inlet
+=====================================================================
+ Engine: CFM56-5B4 class, 120.1 kN take-off, sized airflow 419 kg/s, OPR 27.7, BPR 5.9
+
+[calibration on SAC] targets: take-off EI HC 0.2, idle EI CO 23.4, take-off EI NOx 28.0 g/kg
+   Ceps 0.5427 -> take-off EI HC 0.152 g/kg
+   Ceps 0.5265 -> take-off EI HC 0.185 g/kg
+   Ceps 0.5204 -> take-off EI HC 0.200 g/kg
+   Cpdf 0.2141 -> idle EI CO 23.225 g/kg
+   take-off EI NOx (thermal only) 10.94 g/kg -> Cnox = 2.560
+
+[SAC] Single annular combustor (one dome, one fuel nozzle)
+   liner 270 x 125 mm, grid 216 x 100, cold-flow Navier-Stokes ...
+   done in 22 s (4000 steps, residual 1.5e-03, max div 3.3e-12), liner K = 0.828
+
+[DAC] Double annular combustor (outer pilot dome, inner main dome)
+   liner 270 x 125 mm, grid 216 x 100, cold-flow Navier-Stokes ...
+   done in 35 s (6200 steps, residual 1.8e-03, max div 2.0e-12), liner K = 0.770
+
+[SAC] reacting-flow CFD at 5 operating points
+   Idle (7%)        Wf 0.090 kg/s  T4  725 K  eta_c 0.9946  NOx   0.5  CO  23.2  HC 0.00 g/kg  (90 s)
+   Approach (30%)   Wf 0.320 kg/s  T4 1023 K  eta_c 0.9999  NOx   3.7  CO   0.4  HC 0.01 g/kg  (47 s)
+   Climb (85%)      Wf 0.954 kg/s  T4 1412 K  eta_c 0.9999  NOx  21.1  CO   0.0  HC 0.10 g/kg  (31 s)
+   Take-off (100%)  Wf 1.163 kg/s  T4 1504 K  eta_c 0.9998  NOx  28.0  CO   0.1  HC 0.20 g/kg  (31 s)
+   Cruise FL350     Wf 0.361 kg/s  T4 1283 K  eta_c 0.9998  NOx   5.3  CO   0.1  HC 0.13 g/kg  (32 s)
+
+[DAC] reacting-flow CFD at 5 operating points
+   Idle (7%)        Wf 0.089 kg/s  T4  723 K  eta_c 0.9980  NOx   0.5  CO   8.5  HC 0.02 g/kg  (55 s)
+   Approach (30%)   Wf 0.318 kg/s  T4 1022 K  eta_c 0.9999  NOx   5.2  CO   0.1  HC 0.08 g/kg  (27 s)
+   Climb (85%)      Wf 0.951 kg/s  T4 1411 K  eta_c 1.0000  NOx   3.8  CO   0.0  HC 0.02 g/kg  (22 s)
+   Take-off (100%)  Wf 1.160 kg/s  T4 1503 K  eta_c 1.0000  NOx   6.4  CO   0.0  HC 0.03 g/kg  (22 s)
+   Cruise FL350     Wf 0.360 kg/s  T4 1282 K  eta_c 0.9998  NOx   0.9  CO   0.9  HC 0.03 g/kg  (32 s)
+
+=====================================================================
+ RESULTS PER OPERATING POINT (model)          SAC  ->  DAC   (change)
+=====================================================================
+
+-- Idle (7%)  (T3 521 K, P3 0.65 MPa, FAR 0.0058; DAC staging pilot/main 100/0 %)
+   Fuel flow Wf [kg/s]                0.0901    0.0889   (  -1.3 %)
+   Combustion efficiency [-]         0.99457   0.99800   (  +0.3 %)
+   Combustor dP0/P3 [%]                6.844     6.331   (  -7.5 %)
+   Combustor exit total P4 [MPa]      0.6025    0.6058   (  +0.6 %)
+   Combustor exit static p4 [MPa]     0.5990    0.6024   (  +0.6 %)
+   Combustor exit T4 [K]               724.9     723.0   (  -0.3 %)
+   Pattern factor [-]                  0.427     1.019   (+138.4 %)
+   Peak gas temperature [K]             1652      1359   ( -17.7 %)
+   Residence time [ms]                  5.00      4.84   (  -3.1 %)
+   Net thrust [kN]                      8.41      8.41   (  -0.0 %)
+   TSFC [g/(kN s)]                    10.716    10.578   (  -1.3 %)
+   Thermal efficiency [-]             0.1375    0.1393   (  +1.3 %)
+   EI NOx [g/kg]                        0.46      0.52   ( +12.3 %)
+   EI CO [g/kg]                        23.22      8.47   ( -63.5 %)
+   EI HC [g/kg]                        0.002     0.021   (+1283.5 %)
+   NOx rate [g/s]                       0.04      0.05   ( +10.8 %)
+
+-- Approach (30%)  (T3 664 K, P3 1.41 MPa, FAR 0.0107; DAC staging pilot/main 100/0 %)
+   Fuel flow Wf [kg/s]                0.3202    0.3185   (  -0.5 %)
+   Combustion efficiency [-]         0.99989   0.99988   (  -0.0 %)
+   Combustor dP0/P3 [%]                6.961     6.410   (  -7.9 %)
+   Combustor exit total P4 [MPa]      1.3100    1.3177   (  +0.6 %)
+   Combustor exit static p4 [MPa]     1.3015    1.3098   (  +0.6 %)
+   Combustor exit T4 [K]              1023.4    1021.6   (  -0.2 %)
+   Pattern factor [-]                  0.417     0.990   (+137.3 %)
+   Peak gas temperature [K]             2256      2055   (  -8.9 %)
+   Residence time [ms]                  4.11      4.07   (  -0.8 %)
+   Net thrust [kN]                     36.03     36.03   (  +0.0 %)
+   TSFC [g/(kN s)]                     8.886     8.839   (  -0.5 %)
+   Thermal efficiency [-]             0.2449    0.2461   (  +0.5 %)
+   EI NOx [g/kg]                        3.69      5.24   ( +41.8 %)
+   EI CO [g/kg]                         0.43      0.15   ( -66.4 %)
+   EI HC [g/kg]                        0.008     0.082   (+862.3 %)
+   NOx rate [g/s]                       1.18      1.67   ( +41.1 %)
+
+-- Climb (85%)  (T3 800 K, P3 2.54 MPa, FAR 0.0193; DAC staging pilot/main 30/70 %)
+   Fuel flow Wf [kg/s]                0.9539    0.9513   (  -0.3 %)
+   Combustion efficiency [-]         0.99989   0.99998   (  +0.0 %)
+   Combustor dP0/P3 [%]                7.142     6.696   (  -6.2 %)
+   Combustor exit total P4 [MPa]      2.3610    2.3723   (  +0.5 %)
+   Combustor exit static p4 [MPa]     2.3432    2.3543   (  +0.5 %)
+   Combustor exit T4 [K]              1412.2    1410.7   (  -0.1 %)
+   Pattern factor [-]                  0.405     0.263   ( -35.0 %)
+   Peak gas temperature [K]             2490      1735   ( -30.3 %)
+   Residence time [ms]                  3.43      2.91   ( -15.0 %)
+   Net thrust [kN]                    102.08    102.09   (  +0.0 %)
+   TSFC [g/(kN s)]                     9.344     9.319   (  -0.3 %)
+   Thermal efficiency [-]             0.3308    0.3316   (  +0.3 %)
+   EI NOx [g/kg]                       21.14      3.83   ( -81.9 %)
+   EI CO [g/kg]                         0.04      0.01   ( -66.6 %)
+   EI HC [g/kg]                        0.103     0.021   ( -79.9 %)
+   NOx rate [g/s]                      20.16      3.64   ( -81.9 %)
+
+-- Take-off (100%)  (T3 824 K, P3 2.79 MPa, FAR 0.0218; DAC staging pilot/main 30/70 %)
+   Fuel flow Wf [kg/s]                1.1630    1.1600   (  -0.3 %)
+   Combustion efficiency [-]         0.99978   0.99996   (  +0.0 %)
+   Combustor dP0/P3 [%]                7.193     6.748   (  -6.2 %)
+   Combustor exit total P4 [MPa]      2.5918    2.6042   (  +0.5 %)
+   Combustor exit static p4 [MPa]     2.5715    2.5837   (  +0.5 %)
+   Combustor exit T4 [K]              1504.4    1502.9   (  -0.1 %)
+   Pattern factor [-]                  0.402     0.261   ( -35.0 %)
+   Peak gas temperature [K]             2514      1861   ( -26.0 %)
+   Residence time [ms]                  3.31      2.78   ( -15.9 %)
+   Net thrust [kN]                    120.10    120.10   (  -0.0 %)
+   TSFC [g/(kN s)]                     9.684     9.659   (  -0.3 %)
+   Thermal efficiency [-]             0.3447    0.3456   (  +0.3 %)
+   EI NOx [g/kg]                       28.00      6.44   ( -77.0 %)
+   EI CO [g/kg]                         0.09      0.03   ( -67.9 %)
+   EI HC [g/kg]                        0.200     0.029   ( -85.6 %)
+   NOx rate [g/s]                      32.56      7.47   ( -77.1 %)
+
+-- Cruise FL350  (T3 696 K, P3 0.96 MPa, FAR 0.0181; DAC staging pilot/main 30/70 %)
+   Fuel flow Wf [kg/s]                0.3606    0.3599   (  -0.2 %)
+   Combustion efficiency [-]         0.99984   0.99976   (  -0.0 %)
+   Combustor dP0/P3 [%]                7.200     6.756   (  -6.2 %)
+   Combustor exit total P4 [MPa]      0.8884    0.8927   (  +0.5 %)
+   Combustor exit static p4 [MPa]     0.8815    0.8856   (  +0.5 %)
+   Combustor exit T4 [K]              1283.2    1282.1   (  -0.1 %)
+   Pattern factor [-]                  0.405     0.264   ( -35.0 %)
+   Peak gas temperature [K]             2394      1590   ( -33.6 %)
+   Residence time [ms]                  3.56      3.02   ( -15.2 %)
+   Net thrust [kN]                     21.00     21.00   (  +0.0 %)
+   TSFC [g/(kN s)]                    17.171    17.138   (  -0.2 %)
+   Thermal efficiency [-]             0.4166    0.4174   (  +0.2 %)
+   EI NOx [g/kg]                        5.30      0.87   ( -83.6 %)
+   EI CO [g/kg]                         0.12      0.88   (+640.8 %)
+   EI HC [g/kg]                        0.130     0.033   ( -75.0 %)
+   NOx rate [g/s]                       1.91      0.31   ( -83.6 %)
+
+=====================================================================
+ AIR SPLIT (fraction of flame-tube air) AND TAKE-OFF PRESSURE LOSS
+=====================================================================
+ Single annular combustor (one dome, one fuel nozzle)
+   Dome swirler (in)                     13.5 %
+   Dome swirler (out)                    13.5 %
+   Film outer                             8.7 %
+   Film inner                             8.7 %
+   Primary outer                         11.6 %
+   Primary inner                         11.6 %
+   Dilution outer                        14.5 %
+   Dilution inner                        14.5 %
+   Fuel-nozzle atomiser air               3.4 %
+   take-off dP0/P3: diffuser+dump+annulus 4.15 %, liner orifice 2.85 %, flame tube -0.45 %, heat release 0.65 % -> total 7.19 %
+ Double annular combustor (outer pilot dome, inner main dome)
+   Pilot dome (outer) swirler (in)        7.7 %
+   Pilot dome (outer) swirler (out)       7.7 %
+   Main dome (inner) swirler (in)        21.2 %
+   Main dome (inner) swirler (out)       21.2 %
+   Film outer                             7.7 %
+   Film inner                             7.7 %
+   Dilution outer                        11.6 %
+   Dilution inner                        11.6 %
+   Fuel-nozzle atomiser air               3.4 %
+   take-off dP0/P3: diffuser+dump+annulus 3.41 %, liner orifice 2.85 %, flame tube -0.18 %, heat release 0.66 % -> total 6.75 %
+
+=====================================================================
+ ICAO LTO CYCLE  (Dp/Foo in g/kN)         model SAC  model DAC  change | ICAO SAC  ICAO DAC  change
+=====================================================================
+   NOx Dp/Foo                    36.4       10.5   -71.1% |     47.0      32.0   -31.8%
+   CO  Dp/Foo                    27.5        9.9   -64.0% |     34.3      86.6  +152.3%
+   HC  Dp/Foo                     0.2        0.1   -44.2% |      6.8       9.5   +38.9%
+   Fuel per LTO [kg]            392.1      389.5    -0.7% |    408.1     442.1    +8.3%
+   CAEP/6 NOx limit at PR 27.7: 55.7 g/kN   CAEP/8: 46.9 g/kN
+   Margin to CAEP/8 (model): SAC +22.2 %, DAC +77.5 %
+
+ THRUST AT EQUAL FUEL FLOW (SAC fuel flow fed to the DAC engine):
+   Idle (7%)        SAC    8.41 kN   DAC    8.62 kN   (+2.543 %)
+   Approach (30%)   SAC   36.03 kN   DAC   37.97 kN   (+5.380 %)
+   Climb (85%)      SAC  102.08 kN   DAC  102.37 kN   (+0.277 %)
+   Take-off (100%)  SAC  120.10 kN   DAC  120.35 kN   (+0.207 %)
+   Cruise FL350     SAC   21.00 kN   DAC   21.03 kN   (+0.156 %)
+
+ CRUISE (FL350, M0.78, 21 kN): fuel 1298.1 kg/h SAC vs 1295.6 kg/h DAC (-0.19 %), NOx 6876 vs 1127 g/h (-84 %)
+ Model constants (fitted on SAC only): Ceps = 0.520, Cpdf = 0.2141, Cnox = 2.560
+
+ SENSITIVITY: DAC main-stage fuel mixing (model)        SAC   DAC premixed   DAC spray  | ICAO DAC
+   LTO NOx Dp/Foo [g/kN]                             36.4     10.5 ( -71%)    33.1 (  -9%) |  32.0 ( -32%)
+   Take-off EI NOx [g/kg]                            28.0      6.4 ( -77%)    25.8 (  -8%) |  18.4 ( -34%)
+   Climb EI NOx [g/kg]                               21.1      3.8 ( -82%)    17.9 ( -15%) |  13.6 ( -41%)
+   Take-off fuel flow [kg/s]                       1.1630   1.1600         1.1600
